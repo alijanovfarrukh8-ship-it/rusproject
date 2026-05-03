@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои Права | Интерактивный Проект</title>
+    <link rel="stylesheet" href="./main.css">
+    <style>
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg: #0f172a;
+            --text: #f8fafc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* 2. СУМАСШЕДШИЙ ФОН С АНИМАЦИЕЙ */
+        .bg-blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            filter: blur(80px);
+            opacity: 0.6;
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-2 {
+            background: var(--secondary);
+            right: 0;
+            bottom: 0;
+            animation-delay: -5s;
+            width: 500px;
+        }
+
+        @keyframes move {
+            from {
+                transform: translate(-10%, -10%) scale(1);
+            }
+
+            to {
+                transform: translate(20%, 20%) scale(1.2);
+            }
+        }
+
+        /* 3. КОНТЕНТ (АДАПТИВНАЯ СЕТКА) */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* АНИМАЦИЯ ПОЯВЛЕНИЯ ТЕКСТА */
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            background: linear-gradient(90deg, #fff, var(--primary), var(--secondary), #fff);
+            background-size: 200%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradient-text 5s linear infinite, fadeInUp 1s ease-out;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 4vw, 1.5rem);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.3s forwards;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* КНОПКА С ЭФФЕКТОМ ПРИ НАВЕДЕНИИ */
+        .btn {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            background: var(--primary);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.4);
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.6s forwards;
+        }
+
+        .btn:hover {
+            transform: scale(1.1) rotate(-2deg);
+            background: var(--secondary);
+            box-shadow: 0 15px 30px rgba(168, 85, 247, 0.6);
+        }
+
+        /* АНИМАЦИИ */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradient-text {
+            to {
+                background-position: 200%;
+            }
+        }
+
+        /* 4. АДАПТИВНОСТЬ ПОД УСТРОЙСТВА */
+        @media (max-width: 768px) {
+            .blob {
+                width: 250px;
+                height: 250px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-blobs">
+        <div class="blob"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <main class="container">
+        <h1 class="hero-title">МОИ ПРАВА</h1>
+        <p class="hero-subtitle">
+            Интерактивный проект по русскому языку. <br>
+            Учимся действовать правильно, используя силу глаголов.
+        </p>
+
+        <a href="./second.html"><button class="justbtn">Начать изучение</button></a>
+    </main>
+
+    <script>
+        // Небольшой эффект параллакса для фона при движении мыши (для ноутбуков)
+        document.addEventListener('mousemove', (e) => {
+            const blobs = document.querySelectorAll('.blob');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 20;
+                blob.style.transform = translate(${ x * speed}px, ${ y * speed}px);
+            });
+        });
+    </script>
+</body>
+
+</html>

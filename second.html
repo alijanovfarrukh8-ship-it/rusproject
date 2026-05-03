@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контент Проекта | Мои Права</title>
+    <style>
+        :root {
+            --bg: #050811;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-blue: #00d2ff;
+            --accent-purple: #9d50bb;
+            --text: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Кнопка "Назад" */
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: bold;
+            z-index: 100;
+            padding: 10px 20px;
+            border: 1px solid var(--accent-blue);
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: var(--accent-blue);
+            color: black;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            background: linear-gradient(to right, #00d2ff, #9d50bb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* СЕТКА КАРТОЧЕК */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 30px;
+            transition: 0.5s cubic-bezier(0.2, 1, 0.3, 1);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: appear 0.6s forwards;
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0, 210, 255, 0.15);
+        }
+
+        .card h2 {
+            margin-bottom: 20px;
+            color: var(--accent-blue);
+            font-size: 1.6rem;
+        }
+
+        .step {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .highlight {
+            color: #f093fb;
+            font-weight: bold;
+        }
+
+        /* АНИМАЦИИ ПО ОЧЕРЕДИ */
+        .card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes appear {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* МОБИЛЬНАЯ АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .project-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <a href="index.html" class="back-btn">← На главную</a>
+
+    <div class="container">
+        <header>
+            <h1>Разделы Проекта</h1>
+            <p>Практическое применение грамматики русского языка</p>
+        </header>
+
+        <div class="project-grid">
+            <div class="card">
+                <h2>📚 Теория права</h2>
+                <p>Для описания прав мы используем <b>глаголы</b> и <b>деепричастия</b>.</p>
+                <br>
+                <div class="step">Действие: <span class="highlight">Иметь</span> право</div>
+                <div class="step">Процесс: <span class="highlight">Реализуя</span> возможности</div>
+            </div>
+            <div class="card">
+                <h2>🏫 В школе</h2>
+                <p>Алгоритм права на образование:</p>
+                <div class="step"><span class="highlight">Приходя</span> вовремя, я готовлюсь.</div>
+                <div class="step"><span class="highlight">Слушая</span> учителя, я учусь.</div>
+                <div class="step"><span class="highlight">Поднимая</span> руку, я отвечаю.</div>
+            </div>
+
+            <div class="card">
+                <h2>💬 Личное мнение</h2>
+                <p>Как выразить свою позицию:</p>
+                <div class="step"><span class="highlight">Не перебивая</span>, я жду паузы.</div>
+                <div class="step"><span class="highlight">Обращаясь</span> вежливо, я говорю.</div>
+                <div class="step"><span class="highlight">Аргументируя</span>, я убеждаю.</div>
+            </div>
+        </div>
+        <style>
+            .custom-btn {
+                padding: 15px 35px;
+                font-size: 18px;
+                font-family: sans-serif;
+                font-weight: bold;
+                color: white;
+                background: linear-gradient(45deg, #6366f1, #a855f7);
+                border: none;
+                border-radius: 10px;
+                cursor: pointer;
+                transition: all 0.3s ease;
+                box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+                display: block;
+                margin: 0 auto;
+                /* Центрирует кнопку */
+            }
+
+            .custom-btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+                filter: brightness(1.1);
+            }
+
+            .custom-btn:active {
+                transform: translateY(0);
+            }
+        </style>
+
+        <a href="./third.html"><button class="custom-btn">Следующая страница</button></a>
+
+    </div>
+
+</body>
+
+</html>
